@@ -32,9 +32,9 @@ variable "postgresql_instance_name" {
 }
 
 variable "postgresql_name" {
-  description = "Postgres database name (matches PG_DATABASE_NAME / default 'default' in docker-compose.yml)."
+  description = "Postgres database name on the shared Cloud SQL instance."
   type        = string
-  default     = "default"
+  default     = "twenty"
 }
 
 variable "postgresql_user" {

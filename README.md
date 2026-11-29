@@ -14,7 +14,7 @@ shared network, Cloud SQL and Redis from
   - Its startup probe allows about 10 minutes, because Twenty's boot can be slow.
 - **Cloud Run worker pool `twenty-worker`**, running `yarn worker:prod` on a fixed
   number of instances, with migrations and cron registration turned off.
-- **A database and user** (`default` and `twenty` by default) on the shared Cloud SQL
+- **A database and user** (both `twenty` by default) on the shared Cloud SQL
   instance. It uses Redis DB index `redis_db` (default 0) on the shared Memorystore
   instance.
 - **GCS bucket `<project_id>-twenty`** for file storage, used through GCS's
@@ -58,7 +58,7 @@ balancer and its managed certificate is active.
 | `domain` | Public hostname, e.g. `crm.example.com`. | required |
 | `image_tag` | Twenty image tag. | `"latest"` |
 | `network_name`, `postgresql_instance_name`, `redis_instance_name` | Names of the shared resources. | `"tools"`, `"postgresql0"`, `"redis0"` |
-| `postgresql_name`, `postgresql_user` | Database and user to create. | `"default"`, `"twenty"` |
+| `postgresql_name`, `postgresql_user` | Database and user to create. | `"twenty"`, `"twenty"` |
 | `redis_db` | Redis DB index; must be unique per app on the instance. | `0` |
 | `server_cpu`, `server_memory` | Server resources; migrations need about 2Gi. | `"1"`, `"2Gi"` |
 | `server_min_instance_count`, `server_max_instance_count` | Server instance range. | `1`, `1` |
